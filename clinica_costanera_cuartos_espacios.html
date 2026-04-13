@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Costanera × Proqualitas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1a6b55;
+    --verde-claro: #e8f2ee;
+    --verde-medio: #2d8c6e;
+    --tinta: #0f1f1a;
+    --gris-caldo: #f4f1ec;
+    --gris-medio: #8a9490;
+    --linea: #d4dbd7;
+    --acento: #c8a96e;
+    --acento-claro: #fdf6ea;
+    --blanco: #fefefe;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--gris-caldo);
+    color: var(--tinta);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--verde);
+    color: var(--blanco);
+    padding: 80px 40px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: 60px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+    line-height: 1.18;
+    max-width: 640px;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.62);
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-logo {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .hero-logo strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  /* ── CONTENEDOR PRINCIPAL ── */
+  .contenido {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 32px 80px;
+  }
+
+  /* ── SECCIONES ── */
+  .seccion {
+    margin-bottom: 64px;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: subir 0.6s ease forwards;
+  }
+
+  .seccion:nth-child(1) { animation-delay: 0.1s; }
+  .seccion:nth-child(2) { animation-delay: 0.2s; }
+  .seccion:nth-child(3) { animation-delay: 0.3s; }
+  .seccion:nth-child(4) { animation-delay: 0.4s; }
+  .seccion:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes subir {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .seccion-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+    margin-bottom: 12px;
+  }
+
+  .seccion h2 {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--tinta);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .seccion p {
+    font-size: 15.5px;
+    color: #2e3d38;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .seccion p:last-child { margin-bottom: 0; }
+
+  /* ── CITA DESTACADA ── */
+  .cita {
+    background: var(--blanco);
+    border-left: 3px solid var(--acento);
+    padding: 24px 28px;
+    margin: 32px 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .cita p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--tinta);
+    margin-bottom: 0;
+  }
+
+  /* ── SEÑALES ── */
+  .senales {
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    margin: 28px 0;
+  }
+
+  .senales-titulo {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris-medio);
+    margin-bottom: 16px;
+  }
+
+  .senal {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linea);
+    align-items: flex-start;
+  }
+
+  .senal:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .senal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acento);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .senal p {
+    font-size: 14.5px;
+    color: #3a4a44;
+    margin-bottom: 0;
+    font-weight: 300;
+  }
+
+  /* ── FRENTES ── */
+  .frentes {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .frente {
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    padding: 24px 26px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 0 16px;
+    align-items: start;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .frente:hover {
+    border-color: var(--verde-medio);
+    transform: translateX(4px);
+  }
+
+  .frente-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    color: var(--linea);
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .frente h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--verde);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+
+  .frente p {
+    font-size: 14px;
+    color: #4a5c56;
+    margin-bottom: 0;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── CARD RAFAEL ── */
+  .card-persona {
+    background: var(--verde-claro);
+    border: 1px solid #c0d9cf;
+    border-radius: 12px;
+    padding: 24px 26px;
+    margin: 32px 0;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+    flex-shrink: 0;
+  }
+
+  .persona-info h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--verde);
+    margin-bottom: 2px;
+  }
+
+  .persona-info .cargo {
+    font-size: 12px;
+    color: var(--verde-medio);
+    font-weight: 400;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .persona-info p {
+    font-size: 13.5px;
+    color: #2c4c3e;
+    margin-bottom: 0;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── BENCHMARKS ── */
+  .benchmarks {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .bench-tag {
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--gris-medio);
+    white-space: nowrap;
+  }
+
+  /* ── CIERRE ── */
+  .cierre {
+    background: var(--tinta);
+    color: var(--blanco);
+    padding: 56px 40px 52px;
+    margin-top: 16px;
+  }
+
+  .cierre-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-bottom: 20px;
+  }
+
+  .cierre h2 {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.5vw, 32px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    max-width: 520px;
+  }
+
+  .cierre p {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px;
+    font-weight: 300;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .contacto-bloque {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contacto-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .contacto-icono {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contacto-icono svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: rgba(255,255,255,0.6);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contacto-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .contacto-valor {
+    font-size: 15px;
+    color: rgba(255,255,255,0.88);
+    font-weight: 400;
+  }
+
+  .contacto-valor a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    transition: border-color 0.2s;
+  }
+
+  .contacto-valor a:hover {
+    border-color: rgba(255,255,255,0.5);
+  }
+
+  .firma {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .firma-nombre {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .firma-empresa {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pq-badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── SEPARADOR ── */
+  .sep {
+    border: none;
+    border-top: 1px solid var(--linea);
+    margin: 48px 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 56px 24px 52px; }
+    .contenido { padding: 48px 20px 60px; }
+    .cierre { padding: 48px 24px 44px; }
+    .card-persona { flex-direction: column; gap: 14px; }
+    .frente { grid-template-columns: 1fr; }
+    .frente-num { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">Proqualitas × Clínica Costanera</p>
+  <h1>Cuando el espacio crece, <em>la cultura también tiene que crecer</em></h1>
+  <p class="hero-sub">Una mirada al momento que está viviendo Clínica Costanera y cómo acompañar ese crecimiento desde las personas.</p>
+  <div class="hero-meta">
+    <span class="hero-logo"><strong>Proqualitas</strong> — Desarrollo Organizacional</span>
+  </div>
+</header>
+
+<!-- CONTENIDO -->
+<main class="contenido">
+
+  <!-- SECCIÓN 1 -->
+  <section class="seccion">
+    <p class="seccion-num">01 — El momento</p>
+    <h2>Un crecimiento que merece ser bien habitado</h2>
+    <p>Clínica Costanera está viviendo uno de sus momentos más significativos. La inversión de $9.400 millones en el nuevo centro de Las Ánimas, la incorporación de servicios como Endoscopía Digestiva Alta y Kinesiología de Piso Pélvico, y la ampliación de su sede central no son solo cifras: son la materialización de años de trabajo de equipos que eligieron el Sur de Chile como su lugar.</p>
+    <p>Quienes trabajan en salud saben mejor que nadie lo que cuesta mantener la calidez cuando la carga operativa aumenta. Este documento no viene a señalar problemas, sino a nombrar algo que el equipo de personas probablemente ya está sintiendo: cuando una organización crece rápido, la cultura necesita el mismo cuidado que la infraestructura.</p>
+
+    <div class="cita">
+      <p>"Las instituciones que cuidan a sus equipos durante la expansión no lo hacen con más protocolos. Lo hacen construyendo pertenencia desde el primer día."</p>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- SECCIÓN 2 -->
+  <section class="seccion">
+    <p class="seccion-num">02 — El concepto</p>
+    <h2>De los espacios que funcionan a los espacios que pertenecen</h2>
+    <p>En los últimos años, investigadores del desarrollo organizacional y el diseño de experiencias plantearon una pregunta que resuena especialmente en salud: ¿qué pasa cuando una organización deja de ser solo un lugar donde se trabaja, y se convierte en un espacio donde las personas sienten que importan?</p>
+    <p>Esa idea tiene un nombre: <strong>Cuartos Espacios</strong>. No son entornos diseñados para el consumo pasivo ni para el cumplimiento de tareas. Son lugares donde el vínculo entre las personas se convierte en la verdadera infraestructura. Donde el colaborador no solo aprende sus funciones, sino que ancla su propósito al de la organización desde el primer contacto.</p>
+    <p>En salud, esto no es un concepto abstracto. Es la diferencia entre una clínica que atiende pacientes y una que los cuida — y esa diferencia empieza en cómo se cuida a quienes trabajan adentro.</p>
+
+    <div class="senales">
+      <p class="senales-titulo">Señales de que una organización puede estar perdiendo ese vínculo</p>
+      <div class="senal">
+        <div class="senal-dot"></div>
+        <p>El equipo de personas está enfocado principalmente en procesos administrativos, con menos tiempo para la experiencia del colaborador.</p>
+      </div>
+      <div class="senal">
+        <div class="senal-dot"></div>
+        <p>Los nuevos integrantes aprenden qué hacer, pero no por qué importa lo que hacen.</p>
+      </div>
+      <div class="senal">
+        <div class="senal-dot"></div>
+        <p>La promesa hacia el paciente no tiene un correlato interno claro para quienes los atienden día a día.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- SECCIÓN 3 -->
+  <section class="seccion">
+    <p class="seccion-num">03 — Nuestra experiencia</p>
+    <h2>Más de 30 años acompañando a instituciones de salud en Chile</h2>
+    <p>En Proqualitas hemos trabajado con instituciones de salud en momentos de expansión, transformación cultural y adaptación normativa. Esa experiencia nos ha enseñado algo que los datos confirman: las organizaciones que invierten en la experiencia del colaborador durante el crecimiento retienen mejor, integran más rápido y mantienen la calidad de atención al paciente incluso en periodos de alta presión.</p>
+
+    <div class="card-persona">
+      <div class="avatar">Rr</div>
+      <div class="persona-info">
+        <h4>Rafael Raga</h4>
+        <span class="cargo">Director de Proqualitas — Consultor especialista en sector salud</span>
+        <p>Con más de dos décadas acompañando procesos de desarrollo organizacional en instituciones clínicas, Rafael ha liderado programas de coherencia cultural, formación de liderazgo y ambientes laborales saludables en algunos de los referentes más exigentes del sistema de salud chileno.</p>
+      </div>
+    </div>
+
+    <p>Algunas de las instituciones con las que hemos trabajado en el sector:</p>
+    <div class="benchmarks">
+      <span class="bench-tag">Clínica Dávila</span>
+      <span class="bench-tag">Clínica Santa María</span>
+      <span class="bench-tag">Red de Salud UC Christus</span>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- SECCIÓN 4 -->
+  <section class="seccion">
+    <p class="seccion-num">04 — Lo que podemos construir juntos</p>
+    <h2>Tres frentes para este momento específico</h2>
+    <p>El periodo julio–agosto 2026 representa para Clínica Costanera una ventana crítica. La incorporación de nuevo personal en volumen, la adaptación a la Ley Karin y la consolidación de una cultura coherente entre áreas y sedes son desafíos que merecen un acompañamiento a la medida.</p>
+
+    <div class="frentes">
+      <div class="frente">
+        <div class="frente-num">1</div>
+        <div>
+          <h3>Onboarding como rito de pertenencia</h3>
+          <p>No un proceso de inducción genérico, sino un programa diseñado para que cada persona que ingrese a Clínica Costanera entienda desde el primer día qué significa ser parte de esta institución — y lo sienta. Para que el equipo de personas no cargue solo con 200 integraciones simultáneas.</p>
+        </div>
+      </div>
+      <div class="frente">
+        <div class="frente-num">2</div>
+        <div>
+          <h3>Liderazgo para tiempos de cambio</h3>
+          <p>Fortalecer las capacidades de quienes lideran equipos clínicos y administrativos para que el crecimiento no genere fricciones, sino cohesión. Líderes que saben contener y orientar durante la expansión marcan la diferencia entre una integración exitosa y una costosa.</p>
+        </div>
+      </div>
+      <div class="frente">
+        <div class="frente-num">3</div>
+        <div>
+          <h3>Cumplimiento Ley Karin con enfoque cultural</h3>
+          <p>Ir más allá del protocolo. Construir la confianza y el cuidado mutuo como infraestructura real del clima laboral — no como un trámite de cumplimiento. Un ambiente donde las personas se cuidan entre sí es también un ambiente donde los pacientes lo sienten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CIERRE -->
+<footer class="cierre">
+  <p class="cierre-eyebrow">Conversemos</p>
+  <h2>Este documento es una invitación, no una propuesta</h2>
+  <p>Está pensado para quien en Clínica Costanera sienta que alguna de estas ideas resuena con lo que está viviendo en su día a día. Sin agenda ni compromiso — solo una conversación sobre cómo otras instituciones de salud han navegado estos mismos desafíos.</p>
+
+  <div class="contacto-bloque">
+    <div class="contacto-item">
+      <div class="contacto-icono">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div>
+        <span class="contacto-label">Teléfono</span>
+        <span class="contacto-valor">
+          <a href="tel:+56992827933">+56 9 9282 7933</a>
+        </span>
+      </div>
+    </div>
+    <div class="contacto-item">
+      <div class="contacto-icono">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <span class="contacto-label">Correo</span>
+        <span class="contacto-valor">
+          <a href="mailto:ignacio.gomuz@gmail.com">ignacio.gomuz@gmail.com</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="firma">
+    <div>
+      <p class="firma-nombre">Ignacio Gómez</p>
+      <p class="firma-empresa">Business Partner — Proqualitas</p>
+    </div>
+    <span class="pq-badge">Proqualitas · +30 años</span>
+  </div>
+</footer>
+
+</body>
+</html>
